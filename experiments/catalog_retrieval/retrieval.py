@@ -1,4 +1,4 @@
-"""WORK-2283 retrieval arms over a catalog of skills and owner decisions. Hermetic: numpy and scikit-learn only.
+"""Retrieval arms over a catalog of skills and owner decisions. Hermetic: numpy and scikit-learn only.
 
 Arms (each returns a full ranking of catalog indices for one query):
   bm25        Okapi BM25 over the item text (name + description head).

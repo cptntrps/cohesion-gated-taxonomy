@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""WORK-2283: run the retrieval arms on one split and write per-task results.
+"""Run the retrieval arms on one split and write per-task results.
 
   python3 run_arms.py <data_dir> dev --tune                 the dev grid and the selection rule (choose)
   python3 run_arms.py <data_dir> <split> --frozen           the frozen configuration (the only one for test)

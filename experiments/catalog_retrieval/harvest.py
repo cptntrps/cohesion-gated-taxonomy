@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""WORK-2283 harvest: the catalog (skills + owner decisions/rules) and real agent tasks with rule-based gold.
+"""harvest: the catalog (skills + owner decisions/rules) and real agent tasks with rule-based gold.
 
 Catalog
   - skills: every ~/src/agents/skills/<name>/SKILL.md (name, description, body).
-  - decisions: one item per ops.owner_decisions subject_key whose newest row is decided or executed
+  - decisions: one item per decisions subject_key whose newest row is decided or executed
     (rules such as Rule A and Rule G are rows of this table).
 
 Tasks (gold never comes from a model)
@@ -32,7 +32,7 @@ SYS_BLOCK = re.compile(r"<system-reminder>.*?</system-reminder>", re.S)
 TAG_BLOCK = re.compile(r"<(local-command-stdout|command-message|command-args|local-command-caveat)>.*?</\1>", re.S)
 EXCLUDE_TEXT = ("Base directory for this skill", "This session is being continued from a previous conversation",
                 "Caveat: The messages below", "[Request interrupted")
-THIS_STUDY = "WORK-2283"
+THIS_STUDY = "catalog-retrieval-01"
 # harness notifications (an agent's report, not a task) and batch-judge prompts (citations sit inside the judged
 # records, as data): found by the hand check of the v1 key, excluded before any test scoring
 NOT_A_TASK = ("<task-notification>", "For each record below")
@@ -79,7 +79,7 @@ def catalog():
                regexp_replace(coalesce(headline,''), '\\s+', ' ', 'g'),
                regexp_replace(coalesce(question,''), '\\s+', ' ', 'g'),
                regexp_replace(coalesce(decision,''), '\\s+', ' ', 'g')
-        FROM ops.owner_decisions ORDER BY subject_key, id DESC""")
+        FROM decisions ORDER BY subject_key, id DESC""")
     for subject, status, domain, headline, question, decision in rows:
         if status not in ("decided", "executed"):
             continue

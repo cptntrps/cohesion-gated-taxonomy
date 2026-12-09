@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# WORK-2283: harvest (redacts each full text in memory before writing) -> key (truncation after redaction).
+# Harvest (redacts each full text in memory before writing) -> key (truncation after redaction).
 set -euo pipefail
 here="$(cd "$(dirname "$0")" && pwd)"
 out="${1:-$HOME/data/cohesion-gated-taxonomy/catalog_retrieval}"

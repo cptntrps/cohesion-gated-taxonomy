@@ -1,6 +1,6 @@
 dataset_id: catalog-retrieval-work2283-v3
-owner: double_gui
-work: WORK-2283
+owner: maintainer
+
 purpose: >-
   Decide whether a hyperbolic hierarchical index of rules, decisions and skills finds what an agent should read for a
   task better or cheaper than BM25, flat cosine or an LLM reading the catalog.

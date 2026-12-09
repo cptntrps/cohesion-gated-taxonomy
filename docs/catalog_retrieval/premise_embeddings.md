@@ -1,6 +1,6 @@
 # catalog-retrieval-hyperbolic-01: premise check, bge-m3 embeddings are sound
 
-Premise: the local embedding model (bge-m3 via Ollama on aurora) gives distinct, meaningful vectors for the catalog
+Premise: the local embedding model (bge-m3 via Ollama) gives distinct, meaningful vectors for the catalog
 and the task texts. Every embedding arm (flat, flat_pca, hyp_tree, tree_cos) depends on it.
 
 Checks (2026-11-25, data, not assumption):

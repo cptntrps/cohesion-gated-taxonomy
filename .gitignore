@@ -8,3 +8,10 @@ data/
 *.npz
 *.log
 *.egg-info/
+
+# operational files (local deployment, not part of the research)
+CLAUDE.md
+capability.yaml
+deploy.sh
+systemd/
+docs/evidence/

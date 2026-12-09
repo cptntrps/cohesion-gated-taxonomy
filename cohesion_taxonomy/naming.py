@@ -8,8 +8,6 @@ The endpoint is any OpenAI-compatible chat completions API:
   NAMING_API_KEY       falls back to DEEPSEEK_API_KEY
   NAMING_MODEL         default deepseek-v4-flash
   NAMING_FALLBACK_MODEL default deepseek-chat (used when the model returns empty content)
-On aurora the unit points NAMING_API_BASE at the livingos-api gateway's neutral
-DeepSeek lane (dg-chat), so every call lands in api.usage with its cost.
 """
 import json, os, sys, urllib.request
 

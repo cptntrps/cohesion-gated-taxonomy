@@ -1,4 +1,4 @@
-# catalog-retrieval-hyperbolic-01: design (WORK-2283)
+# catalog-retrieval-hyperbolic-01: design
 
 Written 2026-11-25 before any test-split run. Code: cohesion-gated-taxonomy, experiments/catalog_retrieval
 (branch work-2283-catalog-retrieval). Data: ~/data/cohesion-gated-taxonomy/catalog_retrieval.
@@ -28,7 +28,7 @@ method. The method must be better or cheaper than the best simple method.
 
 - Catalog (987 items, catalog.jsonl sha256 43a7c61c...): 214 skills (~/src/agents/skills) and 773 owner decisions
   (one per subject_key whose newest row is decided or executed; rules such as Rule A and Rule G are rows of this
-  register). The ops.owner_decisions kind column of WORK-2279 does not exist yet, so rules and decisions are one kind.
+  register). The decisions kind column does not exist yet, so rules and decisions are one kind.
 - Item text for every arm: "<name>: <first 40 words of the description>".
 - Tasks (tasks.jsonl, key v2, sha256 ea343798...): 432 tasks from surviving Claude transcripts (older ones are gone,
   so 333 of 479 skill_invocation rows have no text). Skill tasks: the last user or brief text before a real Skill

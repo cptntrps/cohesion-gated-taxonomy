@@ -1,4 +1,4 @@
-"""Hermetic tests for the WORK-2283 catalog retrieval study (experiments/catalog_retrieval)."""
+"""Hermetic tests for the catalog retrieval study (experiments/catalog_retrieval)."""
 import math
 import sys
 from pathlib import Path

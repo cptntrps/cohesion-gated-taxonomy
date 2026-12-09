@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""WORK-2283: persist the frozen answer key in ngc.gold_dataset / ngc.gold_item (gold-dataset gate 7).
+"""persist the frozen answer key in ngc.gold_dataset / ngc.gold_item (gold-dataset gate 7).
 
   source ~/src/infrastructure/lib/pg.sh && pg_load_dsn && python3 load_gold.py <study_dir>
 
@@ -36,7 +36,7 @@ def main(study):
                        description, fetched_at, recorded_at) VALUES (%s, %s, %s, %s, %s, %s, now(), now())""",
                     (DATASET, f"file://{key}", "private owner data (not for publication)", sha,
                      "rule-based real outcome: the skill an agent invoked, or the owner decisions a brief cited",
-                     "WORK-2283 catalog retrieval key v3: agent task texts (redacted, gold names masked) with the "
+                     "Catalog retrieval key v3: agent task texts (redacted, gold names masked) with the "
                      "catalog items an agent should read; catalog sha256 "
                      + hashlib.sha256((d / "catalog.jsonl").read_bytes()).hexdigest()
                      + "; caveats in cohesion-gated-taxonomy experiments/catalog_retrieval/DATASET.yaml"))

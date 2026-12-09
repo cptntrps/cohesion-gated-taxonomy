@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""WORK-2283 answer key: redacted tasks -> deduplicated, capped, split tasks.jsonl (frozen by sha256).
+"""answer key: redacted tasks -> deduplicated, capped, split tasks.jsonl (frozen by sha256).
 
 Rules (fixed before any arm runs):
   - text is truncated to MAX_CHARS AFTER redaction (redact the full text first).

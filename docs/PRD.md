@@ -122,7 +122,7 @@ Each phase is defined by the test it must pass, not by a date. No date is set un
 
 | Phase | Content | Gate |
 | --- | --- | --- |
-| M0 Today | LEDGAR demo on aurora; 64 groups over 60k clauses; the 2x operating point | /healthz ok, suite green (passed 2026-10-26) |
+| M0 Today | LEDGAR demo; 64 groups over 60k clauses; the 2x operating point | /healthz ok, suite green (passed 2026-10-26) |
 | M1 Any corpus in | folder, CSV/JSONL and Postgres doors; one household corpus; coverage 100% reported | a second corpus organized end to end |
 | M2 Trusted extraction | deterministic validator; escalate, never assert; held-out non-inferiority | 0 false assertions at the advertised budget |
 | M3 Correction loop | preview the diff; versioned publish and rollback; anchor precision measured | anchor precision >= 0.90 on a held-out corpus |

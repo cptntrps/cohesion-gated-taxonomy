@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""WORK-2283 hierarchy gate (docs/catalog_retrieval/hierarchy_gate.md): real edges and Gromov delta vs shuffles.
+"""hierarchy gate (docs/catalog_retrieval/hierarchy_gate.md): real edges and Gromov delta vs shuffles.
 
   source ~/src/infrastructure/lib/pg.sh && pg_load_dsn && python3 real_edges.py <study_dir>
 
-Edges come from the catalog's own texts (decisions in ops.owner_decisions, SKILL.md bodies), never from tasks.
+Edges come from the catalog's own texts (decisions in decisions, SKILL.md bodies), never from tasks.
 """
 import collections
 import json
@@ -109,8 +109,8 @@ def main(study):
     with conn, conn.cursor() as cur:
         cur.execute("""SELECT DISTINCT ON (o.subject_key) o.subject_key,
                               concat_ws(' ', o.question, o.decision, o.why, o.note, o.evidence::text, o.authority_quote),
-                              (SELECT s.subject_key FROM ops.owner_decisions s WHERE s.id = o.supersedes)
-                       FROM ops.owner_decisions o ORDER BY o.subject_key, o.id DESC""")
+                              (SELECT s.subject_key FROM decisions s WHERE s.id = o.supersedes)
+                       FROM decisions o ORDER BY o.subject_key, o.id DESC""")
         rows = cur.fetchall()
     edges = extract(cat, rows)
     json.dump(edges, open(d / "real_edges.json", "w"))

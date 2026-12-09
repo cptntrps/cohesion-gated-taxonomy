@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""WORK-2283 scoring (fixed before the test run).
+"""scoring (fixed before the test run).
 
   python3 score.py <data_dir> <split> --arms-file arms_<configuration>.jsonl [--results-out results.json] [--mlflow]
 

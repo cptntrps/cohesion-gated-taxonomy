@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""WORK-2283: write the ngc-eval study record (schema ngc-eval/study-record/v1) for the study directory.
+"""write the ngc-eval study record (schema ngc-eval/study-record/v1) for the study directory.
 
   python3 make_record.py <study_dir> --commit <git sha> [--review design_review_v2.md --verdict MERGE]
 
@@ -36,7 +36,7 @@ def hyp(hid, statement, arm, vs, alts, op=">", crit="<="):
 
 
 def premise(text, source, how, path, d, depends=True):
-    return {"premise": text, "source": source, "produced_by": "double_gui (WORK-2283)", "verified": True, "how": how,
+    return {"premise": text, "source": source, "produced_by": "catalog-retrieval-01", "verified": True, "how": how,
             "evidence": {"path": path, "sha256": sha(d / path)}, "analysis_depends": depends}
 
 
@@ -47,7 +47,7 @@ def build(d, commit, review=None, verdict=None):
     rec = {
         "schema": "ngc-eval/study-record/v1",
         "study_id": STUDY,
-        "title": "Hyperbolic hierarchical retrieval of rules, decisions and skills for agent tasks (WORK-2283)",
+        "title": "Hyperbolic hierarchical retrieval of rules, decisions and skills for agent tasks ",
         "kind": "exploratory",
         "model": "none",
         "prereg_ref": f"design.md in this directory (sha256 {sha(d / 'design.md')}), the copy of cohesion-gated-taxonomy "

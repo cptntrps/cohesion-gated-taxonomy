@@ -510,7 +510,7 @@ call per clause; 785 blind pooled pairs judged by two Opus judges; valid = both.
 
 ### Preregistration (before any test-split run)
 
-- Study `catalog-retrieval-hyperbolic-01` (Plane WORK-2283), exploratory, study record schema
+- Study `catalog-retrieval-hyperbolic-01` , exploratory, study record schema
   `ngc-eval/study-record/v1`.
 - Question: does a hyperbolic hierarchical index of rules, decisions and skills put the gold item of a real agent
   task in its top 10 more often than flat bge-m3 cosine?

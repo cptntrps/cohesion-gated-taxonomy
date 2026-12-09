@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""WORK-2283 type discovery on the DEV split (rules in docs/catalog_retrieval/hierarchy_gate.md).
+"""type discovery on the DEV split (rules in docs/catalog_retrieval/hierarchy_gate.md).
 
   python3 type_discovery.py <data_dir>
 
@@ -7,7 +7,7 @@
    reduced query and the best landing node's descriptor. Uncovered = above the 90th percentile of dev landings.
 2. Uncovered task vectors are Ward-clustered (distance threshold fixed below); a cluster of >= 3 tasks is a candidate
    type: its sector (members) and a name proposed by Claude Haiku 5.5 from member snippets.
-3. Blind judge (local qwen3.8:27b, another family; texts never leave aurora): for each (type name, member) pair the
+3. Blind judge (local qwen3.8:27b, another family; texts stay local): for each (type name, member) pair the
    judge answers whether the member belongs to the type, default false. Placebo = a candidate name moved to another
    candidate's members (or a fixed off-domain name); known-real = an existing decision domain on its own decisions.
    A candidate passes when its precision is >= 0.65 and the placebo precision is <= 0.20 (anchor-emergence bands).

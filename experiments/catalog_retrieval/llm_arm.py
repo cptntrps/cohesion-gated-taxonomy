@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""WORK-2283 LLM arm: Claude Haiku 5.5 reads the whole catalog (same item text as every arm) and picks 10.
+"""LLM arm: Claude Haiku 5.5 reads the whole catalog (same item text as every arm) and picks 10.
 
   python3 llm_arm.py <data_dir> <split> [--workers 4]
 

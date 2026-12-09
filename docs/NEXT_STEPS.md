@@ -1,6 +1,6 @@
 # Next steps (deferred backlog)
 
-Ordered by value to the product. Owner: double_gui (registry.product cohesion-gated-taxonomy).
+Ordered by value.
 
 ## Measured state (2026-08-26)
 - Discovery clustering: hyperbolic leaf purity 41.6% vs flat 50.6% vs 5.3% baseline (PASS >=2x). Flat wins purity.

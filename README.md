@@ -121,6 +121,32 @@ get the clauses ranked by meaning and the live scorecard: clauses to read to rea
 keyword, `GET /api/score?q=...`), **4 Extract** (the field-extraction demo). A **How it works** tab explains the mechanism in plain language for a non-technical reader, with its numbers read live from `tree.json` and `extraction.json`; `#how` (or `#discover`, `#correct`, `#find`) opens a tab directly. The previous research console is
 kept as `web/index_v1.html`.
 
+## Operate
+
+Start the server with the command in **Run**, using the same
+`COHESION_TAXONOMY_DATA` directory as the tree builder. The default listener is
+`127.0.0.1:8580`; `HOST` and `PORT` select the listener for an existing deployment.
+Supply the naming configuration through the process environment, keeping keys
+out of source control and logs.
+
+```bash
+curl --fail --silent --show-error http://127.0.0.1:8580/healthz
+.venv/bin/python -m pytest -q  # hermetic checks; no model calls or corpus download
+```
+
+Health requires `ok: true`: the loaded corpus is nonempty and every clause belongs
+to a leaf in the served tree. An HTTP 200 alone is insufficient. If coverage is
+incomplete, check that `ledgar_emb.npz`, `tree.json` and `members.json` come from
+the same build and that the server uses the intended data directory. A startup
+error about a missing naming key or tree identifies the missing prerequisite;
+inspect the server's startup output before restarting it.
+
+Back up the data directory, including embeddings, tree membership and extraction
+results, before rebuilding or making corrections. To recover, stop the server,
+restore a consistent copy of that directory, start the server with the same
+environment and verify `/healthz` again. Tree building and interactive corrections
+can invoke the configured model; they are not read-only health checks.
+
 ## Layout
 
 `cohesion_taxonomy/` is the product: `cluster.py` shared builder (map/emerge modes,
